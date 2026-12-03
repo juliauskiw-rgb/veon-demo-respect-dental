@@ -1,0 +1,180 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/img/logo.svg";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import CallButton from "./CallButton.astro";
+import { phones } from "../data/site";
+
+const nav = [
+  { href: "#services", label: "Послуги" },
+  { href: "#kids", label: "Kids" },
+  { href: "#sleep", label: "Уві сні" },
+  { href: "#team", label: "Лікарі" },
+  { href: "#clinics", label: "Клініки" },
+  { href: "#contacts", label: "Контакти" },
+];
+---
+<header class="hdr" data-header>
+  <div class="hdr__bar container">
+    <a class="hdr__brand" href="#top" aria-label="Respect Dental — на початок сторінки">
+      <span class="hdr__tile"><Image src={logo} alt="" width={56} height={26} loading="eager" /></span>
+      <span class="hdr__word" aria-hidden="true">Respect Dental</span>
+    </a>
+
+    <nav class="hdr__nav" aria-label="Розділи сторінки" data-rec="R-009">
+      <ul role="list">
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+      <FutureLink note="Розділ у розробці" class="hdr__lang"><span lang="en">EN</span></FutureLink>
+    </nav>
+
+    <div class="hdr__call">
+      <a class="hdr__phone num" href={phones.adults.tel}>{phones.adults.display}</a>
+      <CallButton href={phones.adults.tel} class="hdr__btn" rec="R-001,R-002">Записатися</CallButton>
+      <a class="hdr__icon-call" href={phones.adults.tel} data-rec="R-001" aria-label={`Подзвонити: ${phones.adults.display}`}>
+        <Icon name="phone" size={22} />
+      </a>
+      <button class="hdr__menu-btn" type="button" aria-expanded="false" aria-controls="mnav" data-menu-toggle>
+        <Icon name="menu" size={24} class="i-open" />
+        <Icon name="close" size={24} class="i-close" />
+        <span class="visually-hidden">Меню</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mnav" id="mnav" data-menu>
+    <nav aria-label="Розділи сторінки (меню)">
+      <ul role="list" class="mnav__list">
+        {nav.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="mnav__phones" data-rec="R-005">
+      {[phones.adults, phones.kids].map((p) => (
+        <a href={p.tel} class="mnav__phone"><span class="mnav__label">{p.label}</span><span class="num">{p.display}</span></a>
+      ))}
+    </div>
+    <FutureLink note="Розділ у розробці"><span lang="en">English version</span></FutureLink>
+  </div>
+</header>
+
+<style>
+  .hdr {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    height: var(--header-h);
+    background: var(--color-bg);
+    transition: transform var(--dur-mid) var(--ease-in-out);
+  }
+  .hdr::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+    background: var(--color-line); opacity: 0;
+    transition: opacity var(--dur-mid) var(--ease-in-out);
+  }
+  .hdr.is-compact::after, .hdr.is-open::after { opacity: 1; }
+  .hdr__bar { height: 100%; display: flex; align-items: center; gap: var(--s-5); }
+
+  .hdr__brand { display: inline-flex; align-items: center; gap: var(--s-3); text-decoration: none; margin-right: auto; min-height: var(--tap); }
+  .hdr__tile { display: grid; place-items: center; width: 48px; height: 48px; background: var(--color-deep); border-radius: var(--radius); }
+  .hdr__tile :global(img) { width: 30px; height: auto; }
+  .hdr__word { font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; letter-spacing: -0.01em; display: none; }
+
+  .hdr__nav { display: none; }
+  .hdr__nav ul { display: flex; gap: var(--s-1); margin: 0; }
+  .hdr__nav a {
+    display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--s-3);
+    text-decoration: none; font-weight: 500; border-radius: var(--radius);
+    transition: background-color var(--dur-fast) ease-out;
+  }
+  .hdr__nav a:hover { background: var(--color-surface); }
+  .hdr__nav :global(.hdr__lang) { margin-left: var(--s-3); font-size: var(--fs-small); }
+
+  .hdr__call { display: flex; align-items: center; gap: var(--s-2); }
+  .hdr__phone { display: none; text-decoration: none; font-size: 1.0625rem; padding: var(--s-3) var(--s-2); }
+  .hdr__phone:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .hdr__call :global(.hdr__btn) { display: none; }
+
+  .hdr__icon-call, .hdr__menu-btn {
+    display: inline-grid; place-items: center; width: var(--tap); height: var(--tap);
+    border-radius: var(--radius); border: 0; cursor: pointer; color: var(--color-on-accent);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .hdr__icon-call { background: var(--color-accent); transition: background-color var(--dur-fast) ease-out, transform var(--dur-fast) ease-out; }
+  .hdr__icon-call:active { transform: scale(0.96); }
+  .hdr__menu-btn { background: transparent; color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-line); display: none; }
+  :global(.js) .hdr__menu-btn { display: inline-grid; }
+  .hdr__menu-btn :global(.i-close), .hdr.is-open .hdr__menu-btn :global(.i-open) { display: none; }
+  .hdr.is-open .hdr__menu-btn :global(.i-close) { display: block; }
+
+  /* Mobile menu panel: only with JS (without JS the page is one scroll and the call icon is in the bar). */
+  .mnav { display: none; }
+  :global(.js) .hdr.is-open .mnav {
+    display: grid; gap: var(--s-6);
+    position: absolute; top: var(--header-h); left: 0; right: 0;
+    max-height: calc(100dvh - var(--header-h)); overflow-y: auto;
+    padding: var(--s-5) var(--space) var(--s-7);
+    background: var(--color-bg); border-bottom: 1px solid var(--color-line);
+    animation: mnav-in var(--dur-mid) var(--ease-out);
+  }
+  @keyframes mnav-in { from { opacity: 0; } to { opacity: 1; } }
+  .mnav__list a {
+    display: flex; align-items: center; min-height: 56px; text-decoration: none;
+    font-family: var(--font-display); font-weight: 600; font-size: 1.5rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .mnav__phones { display: grid; gap: var(--s-4); }
+  .mnav__phone { display: grid; gap: 2px; text-decoration: none; min-height: var(--tap); }
+  .mnav__label { font-size: var(--fs-small); color: var(--color-muted); }
+  .mnav__phone .num { font-size: 1.5rem; font-variant-numeric: tabular-nums lining-nums; }
+
+  @media (min-width: 360px) {
+    .hdr__word { display: inline; }
+  }
+  @media (min-width: 1024px) {
+    .hdr__bar { gap: var(--s-4); }
+    .hdr__word { display: none; }
+    .hdr__nav { display: flex; align-items: center; }
+    .hdr__call :global(.hdr__btn) { display: inline-flex; min-height: 48px; }
+    .hdr__icon-call, :global(.js) .hdr__menu-btn { display: none; }
+    :global(.js) .hdr.is-open .mnav { display: none; }
+    .hdr.is-compact { transform: translateY(-8px); }
+  }
+  @media (min-width: 1240px) {
+    .hdr__word { display: inline; }
+  }
+  @media (min-width: 1400px) {
+    .hdr__phone { display: inline-flex; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hdr, .hdr::after { transition: none; }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const panel = document.querySelector<HTMLElement>("[data-menu]");
+
+  if (header && toggle && panel) {
+    const setOpen = (open: boolean, returnFocus = false) => {
+      header.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.querySelector(".visually-hidden")!.textContent = open ? "Закрити меню" : "Меню";
+      if (open) panel.querySelector<HTMLElement>("a")?.focus();
+      else if (returnFocus) toggle.focus();
+    };
+    toggle.addEventListener("click", () => setOpen(!header.classList.contains("is-open")));
+    panel.querySelectorAll("[data-menu-link]").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && header.classList.contains("is-open")) setOpen(false, true);
+    });
+    window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => { if (e.matches) setOpen(false); });
+
+    // Motion effect 4: compact header after the first screen (desktop only, via CSS).
+    const hero = document.getElementById("hero");
+    if (hero && "IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        header.classList.toggle("is-compact", !entry.isIntersecting);
+      }, { rootMargin: "-80px 0px 0px 0px" }).observe(hero);
+    }
+  }
+</script>

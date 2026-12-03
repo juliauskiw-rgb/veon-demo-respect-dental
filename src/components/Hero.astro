@@ -1,0 +1,177 @@
+---
+// Hero (concept §8.2 #1, §5 «Перший екран»): H1 across the container, the cabinet photo cut into
+// vertical lamellae (7 desktop / 3 phone, art-directed), a solid call block entering the photo
+// bottom-left, three paths. Text never sits on the photo; LCP is the H1 text.
+import { getImage } from "astro:assets";
+import interior from "../assets/img/hero-clinic-interior.jpg";
+import interiorV from "../assets/img/clinic-heroiv-v.jpg";
+import CallButton from "./CallButton.astro";
+import Icon from "./Icon.astro";
+import { phones, schedule, clinics } from "../data/site";
+
+interface Props { h1: string; }
+const { h1 } = Astro.props;
+
+const [wideWebp, wideAvif, tallWebp, tallAvif] = await Promise.all([
+  getImage({ src: interior, format: "webp", widths: [640, 960, 1200], quality: 78 }),
+  getImage({ src: interior, format: "avif", widths: [640, 960, 1200], quality: 60 }),
+  getImage({ src: interiorV, format: "webp", widths: [400, 600, 800], quality: 78 }),
+  getImage({ src: interiorV, format: "avif", widths: [400, 600, 800], quality: 60 }),
+]);
+const desktopMedia = "(min-width: 768px)";
+const lamellae = Array.from({ length: 7 }, (_, i) => i);
+
+const paths = [
+  { href: "#services", title: "Дорослим", text: "Лікування, гігієна, імплантація — з цінами" },
+  { href: "#kids", title: "Дітям", text: "Respect Dental Kids і окремий номер" },
+  { href: "#sleep", title: "Лікування уві сні", text: "З анестезіологом, для дітей і дорослих" },
+];
+---
+<section id="hero" class="hero" data-rec="R-003,R-004,R-013">
+  <div class="container hero__grid">
+    <h1 class="hero__h1" data-rec="R-104">{h1}</h1>
+
+    <div class="hero__call">
+      <p class="hero__lead">Дві клініки для дорослих і дітей. Ціни&nbsp;— на сайті, лікарі&nbsp;— поіменно, у дитячих кабінетах прозорі стіни, анестезіолог&nbsp;— на місці.</p>
+      <div class="hero__action" data-rec="R-002,G-R003">
+        <CallButton href={phones.adults.tel} class="hero__btn">Записатися на прийом</CallButton>
+        <a class="hero__phone num" href={phones.adults.tel}>{phones.adults.display}</a>
+      </div>
+      <p class="hero__meta">{schedule.short}</p>
+      <p class="hero__meta hero__meta--addr">{clinics.map((c) => c.address).join(" · ")}</p>
+    </div>
+
+    <div class="hero__strip" role="img" aria-label="Кабінет Respect Dental: скляні перегородки, вертикальні жалюзі, блакитні крісла">
+      {lamellae.map((i) => (
+        <picture class="lam" style={`--i:${i}`} aria-hidden="true">
+          <source media={desktopMedia} type="image/avif" srcset={wideAvif.srcSet.attribute} sizes="(min-width: 1400px) 1400px, 100vw" />
+          <source media={desktopMedia} type="image/webp" srcset={wideWebp.srcSet.attribute} sizes="(min-width: 1400px) 1400px, 100vw" />
+          <source type="image/avif" srcset={tallAvif.srcSet.attribute} sizes="100vw" />
+          <img
+            src={tallWebp.src}
+            srcset={tallWebp.srcSet.attribute}
+            sizes="100vw"
+            width={interiorV.width}
+            height={interiorV.height}
+            alt=""
+            decoding="async"
+            loading="eager"
+            fetchpriority={i === 0 ? "high" : "auto"}
+          />
+        </picture>
+      ))}
+    </div>
+
+    <nav class="hero__paths" aria-label="Оберіть напрям" data-rec="R-007">
+      <ul role="list">
+        {paths.map((p) => (
+          <li>
+            <a href={p.href}>
+              <span class="hero__path-title">{p.title}</span>
+              <span class="hero__path-text">{p.text}</span>
+              <Icon name="arrow" class="hero__path-arrow" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: var(--s-5) var(--s-8); }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--s-5); }
+
+  .hero__h1 {
+    font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: -0.02em;
+    max-width: 22ch;
+  }
+
+  .hero__call { display: grid; gap: var(--s-3); }
+  .hero__lead { font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--color-text); max-width: 40ch; }
+  .hero__action { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); margin-top: var(--s-2); }
+  .hero__action :global(.hero__btn) { flex: 1 1 100%; }
+  .hero__phone { font-size: 1.375rem; text-decoration: none; letter-spacing: -0.01em; }
+  .hero__phone:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+  .hero__meta { font-size: var(--fs-small); color: var(--color-muted); }
+  .hero__meta--addr { margin-top: calc(-1 * var(--s-2)); }
+
+  /* Lamellae — one photo, cut into n vertical strips with thin gaps of paper between them. */
+  .hero__strip {
+    --n: 3; --g: 6px;
+    --w: calc((100% - (var(--n) - 1) * var(--g)) / var(--n));
+    position: relative; aspect-ratio: 4 / 5; margin-top: var(--s-3);
+  }
+  .lam {
+    --l: calc(var(--i) * (var(--w) + var(--g)));
+    --r: calc(100% - var(--l) - var(--w));
+    position: absolute; inset: 0; display: block;
+    clip-path: inset(0 var(--r) 0 var(--l) round var(--radius));
+  }
+  .lam:nth-child(n + 4) { display: none; }
+  .lam img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+
+  /* Motion effect 1: lamellae open from their centre lines (clip-path only; text is not animated). */
+  :global(.js) .lam {
+    animation: lam-open 380ms var(--ease-out) both;
+    animation-delay: calc(80ms + var(--i) * 60ms);
+  }
+  @keyframes lam-open {
+    from { clip-path: inset(0 calc(var(--r) + var(--w) / 2) 0 calc(var(--l) + var(--w) / 2) round var(--radius)); }
+    to { clip-path: inset(0 var(--r) 0 var(--l) round var(--radius)); }
+  }
+
+  .hero__paths ul { display: grid; margin: 0; border-top: 1px solid var(--color-line); }
+  .hero__paths li { border-bottom: 1px solid var(--color-line); }
+  .hero__paths a {
+    display: grid; grid-template-columns: 1fr auto; column-gap: var(--s-4); align-items: center;
+    padding: var(--s-4) 0; min-height: 64px; text-decoration: none;
+  }
+  .hero__path-title { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-title); line-height: var(--lh-title); }
+  .hero__path-text { grid-column: 1; font-size: var(--fs-small); color: var(--color-muted); }
+  .hero__paths :global(.hero__path-arrow) { grid-column: 2; grid-row: 1 / span 2; transition: transform var(--dur-fast) ease-out; }
+  .hero__paths a:hover :global(.hero__path-arrow) { transform: translateX(4px); }
+  .hero__paths a:hover .hero__path-title { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+
+  @media (max-width: 359px) {
+    .hero__h1 { font-size: 2.125rem; }
+  }
+
+  @media (min-width: 560px) {
+    .hero__action :global(.hero__btn) { flex: 0 0 auto; }
+  }
+
+  @media (min-width: 768px) {
+    .hero { padding-block: var(--s-6) var(--s-9); }
+    .hero__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 0; }
+    .hero__h1 { grid-column: 1 / -1; grid-row: 1; max-width: none; padding-bottom: var(--s-6); letter-spacing: -0.03em; }
+    .hero__strip {
+      --n: 7; --g: 6px;
+      grid-column: 1 / -1; grid-row: 2; aspect-ratio: auto; height: clamp(240px, 100svh - 530px, 380px); margin: 0;
+    }
+    .lam:nth-child(n + 4) { display: block; }
+    .lam img { object-position: 50% 62%; }
+    :global(.js) .lam { animation-duration: 400ms; animation-delay: calc(80ms + var(--i) * 50ms); }
+
+    .hero__call {
+      grid-column: 1 / span 7; grid-row: 3; position: relative; z-index: 1;
+      margin-top: calc(-1 * var(--s-10)); padding: var(--s-6) var(--s-7) 0 0;
+      background: var(--color-bg); border-top-right-radius: var(--radius);
+      align-self: start;
+    }
+    .hero__paths { grid-column: 8 / -1; grid-row: 3; padding-top: var(--s-6); align-self: start; }
+  }
+
+  @media (min-width: 1100px) {
+    .hero__call { grid-column: 1 / span 5; }
+    .hero__paths { grid-column: 7 / -1; }
+    .hero__paths ul { grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 0; column-gap: var(--gutter); }
+    .hero__paths li { border-bottom: 0; border-top: 2px solid var(--color-primary); }
+    .hero__paths a { grid-template-columns: 1fr; row-gap: var(--s-2); align-content: start; padding-top: var(--s-4); }
+    .hero__paths :global(.hero__path-arrow) { grid-column: 1; grid-row: auto; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .lam { animation: none; }
+  }
+</style>

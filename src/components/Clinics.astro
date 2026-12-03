@@ -1,0 +1,72 @@
+---
+// Two clinics (concept §8.2 #7): two equal halves 6/6 — they really are equal; route + call next to each.
+import { Picture } from "astro:assets";
+import pivdennyi from "../assets/img/clinic-pivdennyi.jpg";
+import heroiv from "../assets/img/clinic-heroiv.jpg";
+import CallButton from "./CallButton.astro";
+import Icon from "./Icon.astro";
+import { clinics, phones, schedule } from "../data/site";
+
+const photos = {
+  pivdennyi: { img: pivdennyi, alt: "Фасад клініки Respect Dental на Південному бульварі, 24а, з вивіскою і входом" },
+  heroiv: { img: heroiv, alt: "Будівля нової клініки Respect Dental на вулиці Героїв Миколаєва, 80, вигляд згори" },
+} as const;
+---
+<section id="clinics" class="cl" data-rec="R-010">
+  <div class="container">
+    <div class="cl__head">
+      <h2>Дві клініки в Івано-Франківську</h2>
+      <p class="cl__one">Запис в обидві клініки&nbsp;— за одним номером: <a class="num" href={phones.adults.tel}>{phones.adults.display}</a></p>
+    </div>
+
+    <div class="cl__grid">
+      {clinics.map((c) => (
+        <article class="cl__item">
+          <Picture
+            src={photos[c.key].img}
+            formats={["avif", "webp"]}
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 1024px) 48vw, 100vw"
+            alt={photos[c.key].alt}
+            loading="lazy"
+            quality={74}
+            class="cl__img"
+          />
+          <h3 class="cl__addr">{c.address}</h3>
+          <p class="cl__fact">{c.fact}</p>
+          <p class="cl__time">{schedule.weekdays}<br />{schedule.saturday}</p>
+          <div class="cl__actions">
+            <CallButton href={phones.adults.tel} label={`Подзвонити в клініку ${c.address}: ${phones.adults.display}`}>Подзвонити</CallButton>
+            <a class="btn btn--ghost" href={c.map} target="_blank" rel="noopener noreferrer">
+              <Icon name="route" class="btn__icon" />
+              <span>Маршрут<span class="visually-hidden"> до {c.address} у Google Maps (нова вкладка)</span></span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cl { padding-block: var(--section-y); }
+  .cl__head { display: grid; gap: var(--s-4); margin-bottom: var(--s-7); }
+  .cl__one { font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--color-muted); }
+  .cl__one a { color: var(--color-text); text-decoration: none; white-space: nowrap; }
+  .cl__one a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  .cl__grid { display: grid; gap: var(--s-8); }
+  .cl__item { display: flex; flex-direction: column; gap: var(--s-3); }
+  .cl__item :global(.cl__img) { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); margin-bottom: var(--s-3); }
+  .cl__addr { font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2.25rem); line-height: 1.15; letter-spacing: -0.015em; }
+  .cl__fact { max-width: 44ch; }
+  .cl__time { color: var(--color-muted); font-size: var(--fs-small); }
+  .cl__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: auto; padding-top: var(--s-3); }
+
+  @media (min-width: 1024px) {
+    .cl__head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+    .cl__head h2 { grid-column: 1 / span 6; text-wrap: balance; }
+    .cl__one { grid-column: 7 / -1; }
+    .cl__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+  }
+</style>

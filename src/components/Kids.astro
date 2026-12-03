@@ -1,0 +1,98 @@
+---
+// Respect Dental Kids (concept §8.2 #3): the only lime block; photo 7 cols bleeding off the left edge, text 5 cols.
+import { Picture } from "astro:assets";
+import kidsPhoto from "../assets/img/kids-patient.jpg";
+import kaban from "../assets/img/dr-kaban.jpg";
+import bilinskyi from "../assets/img/dr-bilinskyi.jpg";
+import CallButton from "./CallButton.astro";
+import FutureLink from "./FutureLink.astro";
+import { phones } from "../data/site";
+
+const doctors = [
+  { img: kaban, name: "Ілона Кабан", role: "дитячий стоматолог" },
+  { img: bilinskyi, name: "Володимир Білінський", role: "дитячий стоматолог" },
+];
+---
+<section id="kids" class="kids">
+  <div class="container kids__grid">
+    <figure class="kids__photo">
+      <Picture
+        src={kidsPhoto}
+        formats={["avif", "webp"]}
+        widths={[480, 800, 1200, 1600]}
+        sizes="(min-width: 1024px) 58vw, 100vw"
+        alt="Дівчинка в сонцезахисних окулярах у кріслі дитячого кабінету Respect Dental Kids під час прийому"
+        loading="lazy"
+        quality={74}
+      />
+    </figure>
+
+    <div class="kids__body">
+      <h2>Respect Dental Kids: батьки бачать прийом крізь прозору стіну</h2>
+      <ul role="list" class="kids__facts">
+        <li>Прозорі стіни кабінетів&nbsp;— ви поруч і бачите все, що відбувається.</li>
+        <li>Ігрові дитячі кабінети і телевізори на стелі.</li>
+        <li>Лікування уві сні&nbsp;— і для дітей.</li>
+        <li>PlayStation у зоні очікування.</li>
+      </ul>
+
+      <p class="kids__team">Лікують п'ятеро дитячих стоматологів: Наталя Кузюк, Ілона Кабан, Володимир Білінський, Марта Бобелюк, Анна Оліярник.</p>
+      <ul role="list" class="kids__docs">
+        {doctors.map((d) => (
+          <li>
+            <Picture src={d.img} formats={["avif", "webp"]} widths={[160, 320]} sizes="160px" alt={`${d.name}, ${d.role}`} loading="lazy" class="kids__doc-img" />
+            <span class="kids__doc-name">{d.name}</span>
+            <span class="kids__doc-role">{d.role}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div class="kids__action" data-rec="R-002,R-005">
+        <CallButton href={phones.kids.tel} variant="dark">Подзвонити в Kids</CallButton>
+        <p class="kids__phones">
+          <a class="num" href={phones.kids.tel}>{phones.kids.display}</a>
+          <a class="num" href={phones.kids2.tel}>{phones.kids2.display}</a>
+        </p>
+      </div>
+      <p class="kids__note">Клініку для візиту підкажемо під час дзвінка.</p>
+      <FutureLink note="Розділ у розробці">Детальніше про Kids</FutureLink>
+    </div>
+  </div>
+</section>
+
+<style>
+  .kids { background: var(--color-accent); color: var(--color-accent-ink); padding-block: 0 var(--section-y-tone); }
+  .kids__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+  .kids__photo { margin-inline: calc(-1 * var(--space)); }
+  .kids__photo :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 60% 40%; }
+
+  .kids__body { display: grid; gap: var(--s-5); align-content: start; }
+  .kids__facts { display: grid; gap: var(--s-2); margin: 0; }
+  .kids__facts li { font-size: var(--fs-lead); line-height: var(--lh-lead); padding-left: var(--s-5); position: relative; }
+  .kids__facts li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 10px; background: var(--color-primary); border-radius: 2px; }
+  .kids__team { max-width: 48ch; }
+
+  .kids__docs { display: grid; grid-template-columns: repeat(2, minmax(0, 160px)); gap: var(--s-5); margin: 0; }
+  .kids__docs li { display: grid; gap: 2px; align-content: start; min-width: 0; }
+  .kids__docs :global(.kids__doc-img) { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: var(--radius); margin-bottom: var(--s-2); }
+  .kids__doc-name { font-family: var(--font-display); font-weight: 600; line-height: 1.25; }
+  .kids__doc-role { font-size: var(--fs-small); }
+
+  .kids__action { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); margin-top: var(--s-2); }
+  .kids__phones { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-5); }
+  .kids__phones a { font-size: 1.25rem; text-decoration: none; min-height: var(--tap); display: inline-flex; align-items: center; }
+  .kids__phones a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .kids__note { font-size: var(--fs-small); }
+
+  @media (min-width: 1024px) {
+    .kids { padding-block: 0; }
+    .kids__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: stretch; }
+    .kids__photo {
+      grid-column: 1 / span 7; margin: 0;
+      margin-left: calc((100vw - min(100vw - 2 * var(--space), var(--container))) / -2);
+    }
+    .kids__photo :global(picture) { display: block; height: 100%; }
+    .kids__photo :global(img) { aspect-ratio: auto; height: 100%; min-height: 640px; object-position: 45% 40%; border-radius: 0; }
+    .kids__body { grid-column: 8 / -1; padding: var(--section-y-tone) 0 var(--section-y-tone) var(--s-4); }
+  }
+</style>

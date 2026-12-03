@@ -1,0 +1,73 @@
+---
+// Finale (concept §8.2 #8): two phone numbers as the largest text after the H1; no form.
+import Icon from "./Icon.astro";
+import { phones, schedule, clinics } from "../data/site";
+
+const split = (d: string) => {
+  const i = d.indexOf(" ");
+  return { cc: d.slice(0, i), rest: d.slice(i + 1) };
+};
+const big = [phones.adults, phones.kids].map((p) => ({ ...p, ...split(p.display) }));
+---
+<section id="contacts" class="ct" data-rec="R-002,R-005">
+  <div class="container ct__grid">
+    <div class="ct__side">
+      <h2 class="ct__h2">Запис&nbsp;— одним дзвінком</h2>
+      <ul role="list" class="ct__meta">
+        <li>{schedule.short}</li>
+        {clinics.map((c) => <li>{c.address}</li>)}
+      </ul>
+    </div>
+    <div class="ct__main">
+    <ul role="list" class="ct__list">
+      {big.map((p) => (
+        <li class="ct__item">
+          <span class="ct__label">{p.label}</span>
+          <a class="ct__num num" href={p.tel}>
+            <span class="nowrap">{p.cc} {p.rest}</span>
+            <Icon name="phone" class="ct__icon" size={28} />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="ct__extra">Для дітей також: <a class="num" href={phones.kids2.tel}>{phones.kids2.display}</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ct { background: var(--color-surface); padding-block: var(--section-y-tone); }
+  .ct__h2 { margin-bottom: var(--s-4); }
+  .ct__list { display: grid; gap: var(--s-6); margin: 0; }
+  .ct__item { display: grid; gap: var(--s-2); }
+  .ct__label { font-size: var(--fs-lead); color: var(--color-muted); }
+  .ct__num {
+    display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: .2em;
+    font-size: var(--fs-phone); line-height: 1.05; letter-spacing: -0.03em;
+    text-decoration: none; width: fit-content; max-width: 100%;
+    transition: transform var(--dur-fast) ease-out;
+  }
+  .ct__num :global(.ct__icon) { width: .42em; height: .42em; margin-left: 0; transition: transform var(--dur-fast) ease-out; }
+  .ct__num:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .12em; }
+  .ct__num:active { transform: scale(0.99); }
+  @media (hover: hover) {
+    .ct__num:hover :global(.ct__icon), .ct__num:focus-visible :global(.ct__icon) { transform: translateX(4px) rotate(-8deg); }
+  }
+  .ct__extra { margin-top: var(--s-6); font-size: var(--fs-lead); }
+  .ct__extra a { text-decoration: none; white-space: nowrap; }
+  .ct__extra a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .ct__meta { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); margin: 0 0 var(--s-7); color: var(--color-muted); }
+
+  @media (min-width: 1100px) {
+    .ct__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .ct__side { grid-column: 1 / span 4; position: sticky; top: calc(var(--header-h) + var(--s-6)); }
+    .ct__meta { flex-direction: column; margin-bottom: 0; padding-top: var(--s-5); border-top: 1px solid var(--color-line); }
+    .ct__main { grid-column: 5 / -1; }
+    .ct__list { gap: var(--s-7); }
+    .ct__num { flex-wrap: nowrap; font-size: clamp(3rem, 0.4rem + 5.6vw, 5.5rem); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ct__num:active { transform: none; }
+    .ct__num:hover :global(.ct__icon), .ct__num:focus-visible :global(.ct__icon) { transform: none; }
+  }
+</style>

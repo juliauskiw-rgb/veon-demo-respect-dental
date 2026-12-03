@@ -1,0 +1,79 @@
+/* Hallmark · theme: custom · idea: "Стоматологія за прозорою стіною: ціну, лікаря й кабінет видно до дзвінка" · vibe: "спокійна, світла, відкрита, точна медицина" · job: book · paper: #FBFCFE light · display: Commissioner (grotesk-sans) · body: Golos Text · accent: #B2D600 chromatic-lime (fill only; Kids surface declared) · hero: H1 на всю ширину над фото кабінету в 7 ламелях, блок дзвінка заходить на фото знизу зліва · nav: синя плитка-логотип, 6 якорів, номер + кнопка дзвінка */
+/* Hallmark · posture: committed (lime is the declared surface of the Kids block, deep blue of the sleep block) · footer: deep-blue band, contacts first, then pages and socials, legal line · imagery: client photos · signature: cabinet photo opening in vertical lamellae; phone numbers as the largest text of the finale · contrast: pass · fold: pass */
+/* Hallmark · waive 39b · a.btn 56px · the approved concept fixes the call button at 56px on desktop (concept section 5, key components); service task rows are disclosure headings */
+/* Client design tokens — only from design/concept.md (veon-concept: colors, fonts; §8.3, §8.10). */
+:root {
+  /* Colour roles (concept §5 Look, §8.10) */
+  --color-bg: #FBFCFE;
+  --color-surface: #EAF0F8;
+  --color-text: #0A2E72;
+  --color-primary: #0A2E72;
+  --color-deep: #071C47;
+  --color-muted: #4A5878;
+  --color-on-deep: #FBFCFE;
+  --color-muted-on-deep: #AFC0DD;
+  --color-accent: #B2D600;
+  --color-on-accent: #0A2E72;
+  --color-accent-ink: #0A2E72;
+  --color-line: #CBD5E4;
+  /* hover tones: one step darker of the same hues */
+  --color-accent-hover: #A3C400;
+  --color-primary-hover: #071C47;
+
+  /* Type (concept §8.3) */
+  --font-display: "Commissioner", "Golos Text", system-ui, sans-serif;
+  --font-body: "Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-display: clamp(2.5rem, 1.4rem + 4.4vw, 5rem);
+  --fs-h2: clamp(2rem, 1.3rem + 2.6vw, 3.5rem);
+  --fs-title: clamp(1.25rem, 1.12rem + 0.45vw, 1.5rem);
+  --fs-lead: clamp(1.125rem, 1.06rem + 0.25vw, 1.25rem);
+  --fs-body: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);
+  --fs-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --fs-price: clamp(2rem, 1.5rem + 1.9vw, 3rem);
+  --fs-phone: clamp(2.125rem, 0.9rem + 5.2vw, 5.5rem);
+  --lh-display: 1.04;
+  --lh-h2: 1.1;
+  --lh-title: 1.25;
+  --lh-lead: 1.5;
+  --lh-body: 1.6;
+
+  /* Spacing scale 4/8 (concept §8.3) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+  --s-11: 160px;
+  --section-y: clamp(64px, 3rem + 6vw, 144px);
+  --section-y-tone: clamp(64px, 2.5rem + 4.5vw, 112px);
+
+  /* Grid */
+  --container: 1400px;
+  --gutter: clamp(16px, 1rem + 0.6vw, 24px);
+  --space: clamp(16px, 5vw, 120px);
+
+  /* Shape */
+  --radius: 4px;
+  --btn-h: 52px;
+  --tap: 48px;
+  --header-h: 64px;
+
+  /* Motion (concept §8.6) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur: 600ms;
+  --dur-fast: 200ms;
+  --dur-mid: 240ms;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 80px;
+    --btn-h: 56px;
+  }
+}

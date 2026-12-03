@@ -1,0 +1,90 @@
+---
+// Footer (concept §8.2 footer): deep blue; contacts first (with labels), addresses, future pages, socials, legal line.
+import { Image } from "astro:assets";
+import logo from "../assets/img/logo.svg";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { phones, clinics, schedule, socials, legal } from "../data/site";
+
+const pages = ["Блог", "Наші гарантії", "Публічний договір", "Політика конфіденційності", "Благодійний фонд", "Вакансії"];
+const icon = { Facebook: "facebook", Instagram: "instagram", YouTube: "youtube" } as const;
+---
+<footer class="ft on-deep" data-rec="R-012">
+  <div class="container ft__grid">
+    <div class="ft__brand">
+      <a href="#top" class="ft__logo" aria-label="Respect Dental — на початок сторінки">
+        <Image src={logo} alt="" width={72} height={34} />
+      </a>
+      <p class="ft__name">Respect Dental</p>
+      <p class="ft__small">Мережа стоматологічних клінік в Івано-Франківську</p>
+      <ul role="list" class="ft__social">
+        {socials.map((s) => (
+          <li><a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${s.name} Respect Dental (нова вкладка)`}><Icon name={icon[s.name]} size={22} /><span aria-hidden="true">{s.name}</span></a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="ft__col" data-rec="R-005,S-R005">
+      <h2 class="ft__h">Телефони</h2>
+      <ul role="list" class="ft__phones">
+        {[phones.adults, phones.kids, phones.kids2, phones.quality].map((p) => (
+          <li><span class="ft__small">{p.label}</span><a class="num" href={p.tel}>{p.display}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="ft__col">
+      <h2 class="ft__h">Клініки</h2>
+      <ul role="list" class="ft__addr">
+        {clinics.map((c) => <li><a href={c.map} target="_blank" rel="noopener noreferrer">{c.address}<span class="visually-hidden"> у Google Maps (нова вкладка)</span></a></li>)}
+      </ul>
+      <p class="ft__small ft__time">{schedule.weekdays}<br />{schedule.saturday}</p>
+    </div>
+
+    <div class="ft__col">
+      <h2 class="ft__h">Сайт</h2>
+      <ul role="list" class="ft__pages">
+        {pages.map((p) => <li><FutureLink note="Розділ у розробці">{p}</FutureLink></li>)}
+        <li><FutureLink note="Розділ у розробці"><span lang="en">English</span></FutureLink></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container ft__legal">
+    <p>{legal.name} · ЄДРПОУ {legal.edrpou}</p>
+    <p>{legal.license}</p>
+  </div>
+</footer>
+
+<style>
+  .ft { background: var(--color-deep); color: var(--color-on-deep); padding-block: var(--s-9) var(--s-6); }
+  .ft__grid { display: grid; gap: var(--s-7); }
+  .ft__logo { display: inline-block; padding: var(--s-2) 0; }
+  .ft__logo :global(img) { width: 72px; height: auto; }
+  .ft__name { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-title); margin-top: var(--s-3); }
+  .ft__small { font-size: var(--fs-small); color: var(--color-muted-on-deep); }
+  .ft__h { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600; color: var(--color-muted-on-deep); margin-bottom: var(--s-4); letter-spacing: 0; }
+
+  .ft__phones { display: grid; gap: var(--s-3); margin: 0; }
+  .ft__phones li { display: grid; }
+  .ft__phones a { font-size: 1.25rem; text-decoration: none; min-height: 36px; display: inline-flex; align-items: center; width: fit-content; }
+  .ft__phones a:hover, .ft__addr a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  .ft__addr { display: grid; gap: var(--s-1); margin: 0; }
+  .ft__addr a { text-decoration: none; min-height: var(--tap); display: inline-flex; align-items: center; font-weight: 500; }
+  .ft__time { margin-top: var(--s-3); }
+
+  .ft__pages { display: grid; gap: 0; margin: 0; }
+  .ft__pages :global(.future-link) { font-weight: 500; min-height: 40px; }
+  .ft__social { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin-top: var(--s-5); }
+  .ft__social a { display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--tap); text-decoration: none; }
+  .ft__social a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+
+  .ft__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2) var(--s-6); margin-top: var(--s-8); padding-top: var(--s-5); border-top: 1px solid color-mix(in srgb, var(--color-muted-on-deep) 30%, transparent); font-size: var(--fs-small); color: var(--color-muted-on-deep); }
+
+  @media (min-width: 768px) {
+    .ft__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+  }
+  @media (min-width: 1100px) {
+    .ft__grid { grid-template-columns: 3fr 3fr 3fr 2.5fr; }
+  }
+</style>

@@ -1,0 +1,210 @@
+---
+// Services by task (concept §8.2 #2): exclusive disclosure — tabs-like on desktop (5/7), accordion on phone.
+// Without JS every panel is open, so all prices are readable.
+import CallButton from "./CallButton.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { phones, hygienePrices, fmt } from "../data/site";
+
+const consult = "Вартість лікар назве після безплатної консультації.";
+---
+<section id="services" class="svc-sec" data-rec="R-007,R-008">
+  <div class="container">
+    <div class="svc-sec__head">
+      <h2>Послуги для дорослих: ціна поруч із назвою</h2>
+      <p class="svc-sec__intro">Опубліковані ціни&nbsp;— одразу в списку. Де ціна залежить від огляду, перший крок&nbsp;— безплатна консультація.</p>
+    </div>
+
+    <div class="svc" data-svc>
+      <div class="svc__item">
+        <h3 class="svc__h"><button type="button" class="svc__btn" id="svc-b1" aria-controls="svc-p1" data-svc-btn>Лікувати зуби<Icon name="arrow" class="svc__arrow" /></button></h3>
+        <div class="svc__panel" id="svc-p1" role="region" aria-labelledby="svc-b1">
+          <ul role="list" class="svc__rows">
+            <li><span>Терапевтична стоматологія</span><span class="svc__note">після консультації</span></li>
+            <li><span>Ендодонтія&nbsp;— лікування каналів</span><span class="svc__note">після консультації</span></li>
+            <li><span>Пародонтологія&nbsp;— лікування ясен</span><span class="svc__note">після консультації</span></li>
+          </ul>
+          <p class="svc__text">{consult}</p>
+        </div>
+      </div>
+
+      <div class="svc__item">
+        <h3 class="svc__h"><button type="button" class="svc__btn" id="svc-b2" aria-controls="svc-p2" data-svc-btn>Гігієна й відбілювання<Icon name="arrow" class="svc__arrow" /></button></h3>
+        <div class="svc__panel" id="svc-p2" role="region" aria-labelledby="svc-b2">
+          <ul role="list" class="svc__rows svc__rows--price">
+            {hygienePrices.map((p) => (
+              <li><span>{p.name}</span><span class="num svc__price">{fmt(p.price)}&nbsp;грн</span></li>
+            ))}
+            <li><span>Відбілювання зубів</span><span class="svc__note">після консультації</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="svc__item">
+        <h3 class="svc__h"><button type="button" class="svc__btn" id="svc-b3" aria-controls="svc-p3" data-svc-btn>Імплантація і протезування<Icon name="arrow" class="svc__arrow" /></button></h3>
+        <div class="svc__panel svc__panel--major" id="svc-p3" role="region" aria-labelledby="svc-b3">
+          <p class="svc__big">Імплантація, протезування, хірургія. Точну вартість лікар назве після безплатної консультації і КТ.</p>
+          <ul role="list" class="svc__facts">
+            <li>КТ роблять у клініці.</li>
+            <li>Коронки й вініри робить власна лабораторія RD Lab: лікар і технік працюють як одна команда.</li>
+            <li>У новій клініці на вул. Героїв Миколаєва, 80 — операційний блок.</li>
+            <li>У команді&nbsp;— хірург-імплантолог Юрій Драновський і засновник клініки, хірург Руслан Савчук.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="svc__item">
+        <h3 class="svc__h"><button type="button" class="svc__btn" id="svc-b4" aria-controls="svc-p4" data-svc-btn>Ортодонтія<Icon name="arrow" class="svc__arrow" /></button></h3>
+        <div class="svc__panel" id="svc-p4" role="region" aria-labelledby="svc-b4">
+          <p class="svc__text">Виправлення прикусу для дорослих. У команді клініки&nbsp;— четверо ортодонтів.</p>
+          <p class="svc__text">{consult}</p>
+        </div>
+      </div>
+
+      <div class="svc__item">
+        <h3 class="svc__h"><button type="button" class="svc__btn" id="svc-b5" aria-controls="svc-p5" data-svc-btn>Діагностика<Icon name="arrow" class="svc__arrow" /></button></h3>
+        <div class="svc__panel" id="svc-p5" role="region" aria-labelledby="svc-b5">
+          <ul role="list" class="svc__rows">
+            <li><span>Рентген-діагностика</span><span class="svc__note">у клініці</span></li>
+            <li><span>Комп'ютерна томографія (КТ)</span><span class="svc__note">у клініці</span></li>
+          </ul>
+          <p class="svc__text">Знімок і консультація&nbsp;— в одному місці, з єдиною медичною історією.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-sec__foot">
+      <CallButton href={phones.adults.tel} rec="R-002">Безплатна консультація</CallButton>
+      <a class="svc-sec__phone num" href={phones.adults.tel}>{phones.adults.display}</a>
+      <span class="svc-sec__links">
+        <FutureLink note="Розділ у розробці">Усі ціни</FutureLink>
+        <FutureLink note="Розділ у розробці">Детальніше про послуги</FutureLink>
+      </span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .svc-sec { padding-block: var(--section-y); border-top: 1px solid var(--color-line); }
+  .svc-sec__head { display: grid; gap: var(--s-4); margin-bottom: var(--s-7); }
+  .svc-sec__intro { font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--color-muted); max-width: 46ch; }
+
+  .svc__h { font-size: inherit; }
+  .svc__btn {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+    min-height: 64px; padding: var(--s-4) 0; border: 0; background: none; cursor: pointer; text-align: left;
+    font: 600 clamp(1.25rem, 1rem + 1vw, 2rem)/1.2 var(--font-display); letter-spacing: -0.015em;
+    color: var(--color-text); border-top: 1px solid var(--color-line);
+  }
+  .svc__btn :global(.svc__arrow) { flex: none; transition: transform var(--dur-fast) ease-out; transform: rotate(90deg); }
+  :global(.js) .svc__btn[aria-expanded="true"] :global(.svc__arrow) { transform: rotate(-90deg); }
+  .svc__panel { padding: 0 0 var(--s-6); }
+
+  .svc__rows { display: grid; margin: 0; }
+  .svc__rows li {
+    display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4);
+    padding: var(--s-3) 0; border-bottom: 1px solid var(--color-line); font-size: var(--fs-body);
+  }
+  .svc__rows li > span:first-child { min-width: 0; }
+  .svc__price { font-size: 1.25rem; white-space: nowrap; }
+  .svc__note { font-size: var(--fs-small); color: var(--color-muted); white-space: nowrap; }
+  .svc__text { margin-top: var(--s-4); color: var(--color-muted); max-width: 52ch; }
+  .svc__big { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-title); line-height: var(--lh-title); max-width: 30ch; }
+  .svc__facts { display: grid; gap: var(--s-3); margin-top: var(--s-5); padding: 0; }
+  .svc__facts li { padding-left: var(--s-5); position: relative; max-width: 54ch; }
+  .svc__facts li::before { content: ""; position: absolute; left: 0; top: .6em; width: 10px; height: 10px; background: var(--color-accent); border-radius: 2px; }
+
+  /* JS: accordion on phone (panel appears with opacity only — motion effect 2, phone variant) */
+  :global(.js) .svc__panel[hidden] { display: none; }
+  :global(.js) .svc__panel.is-entering { animation: svc-fade var(--dur-fast) ease-out both; }
+  @keyframes svc-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes svc-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  .svc-sec__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); margin-top: var(--s-7); }
+  .svc-sec__phone { font-size: 1.25rem; text-decoration: none; }
+  .svc-sec__phone:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .svc-sec__links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); }
+
+  @media (min-width: 1024px) {
+    .svc-sec__head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+    .svc-sec__head h2 { grid-column: 1 / span 7; }
+    .svc-sec__intro { grid-column: 8 / -1; }
+
+    :global(.js) .svc { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); grid-template-rows: repeat(5, auto) 1fr; }
+    :global(.js) .svc__item { display: contents; }
+    :global(.js) .svc__h { grid-column: 1 / span 6; }
+    :global(.js) .svc__btn { white-space: nowrap; }
+    :global(.js) .svc__item:nth-child(1) .svc__h { grid-row: 1; }
+    :global(.js) .svc__item:nth-child(2) .svc__h { grid-row: 2; }
+    :global(.js) .svc__item:nth-child(3) .svc__h { grid-row: 3; }
+    :global(.js) .svc__item:nth-child(4) .svc__h { grid-row: 4; }
+    :global(.js) .svc__item:nth-child(5) .svc__h { grid-row: 5; }
+    :global(.js) .svc__item:nth-child(5) .svc__btn { border-bottom: 1px solid var(--color-line); }
+    :global(.js) .svc__btn { color: var(--color-muted); padding-left: var(--s-5); position: relative; transition: color var(--dur-fast) ease-out; }
+    :global(.js) .svc__btn::before { content: ""; position: absolute; left: 0; top: var(--s-4); bottom: var(--s-4); width: 3px; background: transparent; border-radius: 2px; transition: background-color var(--dur-fast) ease-out; }
+    :global(.js) .svc__btn:hover, :global(.js) .svc__btn[aria-expanded="true"] { color: var(--color-text); }
+    :global(.js) .svc__btn[aria-expanded="true"]::before { background: var(--color-primary); }
+    :global(.js) .svc__btn :global(.svc__arrow), :global(.js) .svc__btn[aria-expanded="true"] :global(.svc__arrow) { transform: none; opacity: 0; }
+    :global(.js) .svc__btn[aria-expanded="true"] :global(.svc__arrow) { opacity: 1; }
+    :global(.js) .svc__panel {
+      grid-column: 7 / -1; grid-row: 1 / -1; min-height: 26rem;
+      padding: var(--s-6) var(--s-7); background: var(--color-surface); border-radius: var(--radius);
+    }
+    :global(.js) .svc__panel--major { padding-block: var(--s-7); }
+    :global(.js) .svc__panel--major .svc__big { font-size: clamp(1.5rem, 1rem + 1vw, 2rem); }
+    /* Motion effect 2: the new panel fades in with a 12px rise; the area keeps its min-height (no jump). */
+    :global(.js) .svc__panel.is-entering { animation: svc-in var(--dur-mid) ease-out both; }
+    .svc__rows--price li { padding-block: var(--s-4); }
+  }
+
+  @media (min-width: 1280px) {
+    :global(.js) .svc__h { grid-column: 1 / span 5; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .svc__panel.is-entering { animation: none; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-svc]");
+  if (root) {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-svc-btn]")];
+    const panelOf = (b: HTMLButtonElement) => document.getElementById(b.getAttribute("aria-controls")!)!;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+
+    const show = (target: HTMLButtonElement | null, animate: boolean) => {
+      buttons.forEach((b) => {
+        const open = b === target;
+        const p = panelOf(b);
+        const wasOpen = !p.hidden;
+        b.setAttribute("aria-expanded", String(open));
+        p.hidden = !open;
+        if (open && animate && !wasOpen) {
+          p.classList.remove("is-entering");
+          void p.offsetWidth;
+          p.classList.add("is-entering");
+        }
+      });
+    };
+    show(buttons[0], false);
+
+    buttons.forEach((b, i) => {
+      b.addEventListener("click", () => {
+        const isOpen = b.getAttribute("aria-expanded") === "true";
+        // desktop behaves like tabs (one is always open); phone accordion can close
+        show(isOpen && !desktop.matches ? null : b, true);
+      });
+      b.addEventListener("keydown", (e) => {
+        if (!desktop.matches) return;
+        const k = e.key;
+        let n = -1;
+        if (k === "ArrowDown") n = (i + 1) % buttons.length;
+        else if (k === "ArrowUp") n = (i - 1 + buttons.length) % buttons.length;
+        if (n >= 0) { e.preventDefault(); buttons[n].focus(); show(buttons[n], true); }
+      });
+    });
+    desktop.addEventListener("change", (e) => {
+      if (e.matches && !buttons.some((b) => b.getAttribute("aria-expanded") === "true")) show(buttons[0], false);
+    });
+  }
+</script>

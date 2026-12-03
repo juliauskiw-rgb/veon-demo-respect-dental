@@ -1,0 +1,55 @@
+---
+// Under one roof (concept §8.2 #6): RD Lab photo 5 cols; five statements of different sizes, no cards, no icons.
+import { Picture } from "astro:assets";
+import lab from "../assets/img/lab.jpg";
+---
+<section id="approach" class="appr">
+  <div class="container appr__grid">
+    <figure class="appr__photo">
+      <Picture src={lab} formats={["avif", "webp"]} widths={[400, 640, 800]} sizes="(min-width: 1024px) 36vw, 100vw" alt="Зубний технік лабораторії RD Lab працює з коронкою під лупою" loading="lazy" quality={74} />
+      <figcaption>Лабораторія RD Lab</figcaption>
+    </figure>
+
+    <div class="appr__body">
+      <h2>Від КТ до коронки&nbsp;— в одній клініці</h2>
+      <ol role="list" class="appr__list">
+        <li class="appr__s appr__s--1">Власна лабораторія RD Lab: коронки й вініри створює своя команда зубних техніків&nbsp;— лікар і технік працюють як одна команда.</li>
+        <li class="appr__s appr__s--2">КТ&nbsp;— у клініці.</li>
+        <li class="appr__s appr__s--3">Лікар будь-якого профілю&nbsp;— на місці.</li>
+        <li class="appr__s appr__s--4">Єдина медична історія пацієнта.</li>
+        <li class="appr__s appr__s--5">План лікування під ваш графік&nbsp;— зокрема для тих, хто приїжджає з-за кордону.</li>
+      </ol>
+      <ul role="list" class="appr__service" aria-label="Сервіс">
+        <li>Паркінг</li>
+        <li>Чай, кава й морозиво в зоні очікування</li>
+        <li>PlayStation для дітей</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .appr { padding-block: var(--section-y); border-top: 1px solid var(--color-line); }
+  .appr__grid { display: grid; gap: var(--s-7); }
+  .appr__photo :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
+  .appr__photo figcaption { margin-top: var(--s-3); font-size: var(--fs-small); color: var(--color-muted); }
+
+  .appr__body { display: grid; gap: var(--s-6); align-content: start; }
+  .appr__list { display: grid; gap: var(--s-5); margin: 0; }
+  .appr__s { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; max-width: 34ch; }
+  .appr__s--1 { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem); line-height: 1.2; max-width: 28ch; padding-bottom: var(--s-3); }
+  .appr__s--2, .appr__s--3 { font-size: var(--fs-title); line-height: var(--lh-title); }
+  .appr__s--4, .appr__s--5 { font-family: var(--font-body); font-weight: 500; font-size: var(--fs-lead); line-height: var(--lh-lead); letter-spacing: 0; }
+  .appr__service { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); margin: 0; padding-top: var(--s-5); border-top: 1px solid var(--color-line); color: var(--color-muted); font-size: var(--fs-small); }
+
+  @media (min-width: 768px) {
+    .appr__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .appr__s--1 { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1024px) {
+    .appr__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .appr__photo { grid-column: 1 / span 5; }
+    .appr__photo :global(img) { aspect-ratio: 4 / 5; }
+    .appr__body { grid-column: 7 / -1; padding-top: var(--s-4); }
+  }
+</style>

@@ -1,0 +1,57 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Services from "../components/Services.astro";
+import Kids from "../components/Kids.astro";
+import Sleep from "../components/Sleep.astro";
+import Team from "../components/Team.astro";
+import Approach from "../components/Approach.astro";
+import Clinics from "../components/Clinics.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import { clinics, phones, socials, legal, sleepPrices, hygienePrices } from "../data/site";
+
+// H1 — exactly the veon-concept text (design/concept.md)
+const H1 = "Стоматологія в Івано-Франківську, де лікаря й ціну видно до дзвінка";
+const title = "Стоматологія в Івано-Франківську — Respect Dental";
+const description = "Дві клініки Respect Dental в Івано-Франківську: лікування дорослих і дітей, імплантація, лікування уві сні. Ціни на сайті. Запис: +38 050 602 07 51";
+
+const hours = [
+  { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:30", closes: "20:30" },
+  { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "15:00" },
+];
+const offers = [...hygienePrices, ...sleepPrices].map((p) => ({
+  "@type": "Offer", name: p.name, priceSpecification: { "@type": "PriceSpecification", price: p.price, priceCurrency: "UAH" },
+}));
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": "#org", name: "Respect Dental", legalName: legal.name, telephone: phones.adults.tel.slice(4), sameAs: socials.map((s) => s.url) },
+    ...clinics.map((c) => ({
+      "@type": "Dentist",
+      name: `Respect Dental — ${c.address}`,
+      parentOrganization: { "@id": "#org" },
+      telephone: phones.adults.tel.slice(4),
+      address: { "@type": "PostalAddress", streetAddress: c.address, addressLocality: "Івано-Франківськ", addressCountry: "UA" },
+      openingHoursSpecification: hours,
+      hasMap: c.map,
+      makesOffer: offers,
+    })),
+    { "@type": "MedicalWebPage", name: title, description, inLanguage: "uk" },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description} rec="R-202,R-203,R-204,R-206">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero h1={H1} />
+  <Services />
+  <Kids />
+  <Sleep />
+  <Team />
+  <Approach />
+  <Clinics />
+  <Contacts />
+  <Footer slot="footer" />
+</Base>

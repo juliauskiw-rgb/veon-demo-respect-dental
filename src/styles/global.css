@@ -1,0 +1,83 @@
+/* Base: reset, accessibility, fluid layout helpers + site-wide type and buttons (tokens only). */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  padding-top: var(--header-h);
+}
+img, video, svg { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+h1, h2, h3 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; font-family: var(--font-display); font-weight: 600; color: inherit; }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: -0.015em; }
+h3 { font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: -0.005em; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+html { scrollbar-color: var(--color-muted) var(--color-surface); accent-color: var(--color-primary); }
+.num { font-family: var(--font-display); font-variant-numeric: tabular-nums lining-nums; font-weight: 600; }
+.nowrap { white-space: nowrap; }
+
+/* Focus: 2px ring + 2px offset; dark on light/lime, lime on blue (concept §8.4) */
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: 2px; }
+.on-deep :focus-visible { outline-color: var(--color-accent); }
+
+.skip-link { position: absolute; left: 1rem; top: -100px; z-index: 100; padding: .75rem 1rem; background: var(--color-primary); color: var(--color-on-deep); border-radius: var(--radius); font-weight: 600; }
+.skip-link:focus { top: 1rem; }
+.container { width: min(100% - 2 * var(--space), var(--container)); margin-inline: auto; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Call button (concept §5 Ключові компоненти; motion effect 3) */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-3);
+  min-height: var(--btn-h); padding: 0 var(--s-5);
+  border-radius: var(--radius); border: 0;
+  font: 600 var(--fs-body)/1.2 var(--font-body);
+  text-decoration: none; cursor: pointer;
+  background: var(--color-accent); color: var(--color-accent-ink);
+  transition: background-color var(--dur-fast) ease-out, transform var(--dur-fast) ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn__icon { width: 20px; height: 20px; flex: none; transition: transform var(--dur-fast) ease-out; }
+.btn:hover { background: var(--color-accent-hover); }
+.btn:active { transform: scale(0.98); }
+.btn:disabled, .btn[aria-disabled="true"] { background: var(--color-surface); color: var(--color-muted); cursor: not-allowed; transform: none; }
+.btn--dark { background: var(--color-primary); color: var(--color-on-deep); }
+.btn--dark:hover { background: var(--color-primary-hover); }
+.btn--ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px currentColor; }
+.btn--ghost:hover { background: var(--color-surface); }
+@media (hover: hover) {
+  .btn:hover .btn__icon, .btn:focus-visible .btn__icon { transform: translateX(2px) rotate(-8deg); }
+}
+
+/* Text link with arrow (secondary) */
+.text-link { display: inline-flex; align-items: center; gap: var(--s-2); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; min-height: var(--tap); }
+.text-link:hover { text-decoration-thickness: 2px; }
+
+/* Reveal-on-scroll hook (src/scripts/reveal.ts) — used sparingly; hidden only when scripting runs. */
+[data-reveal] { transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
+.js [data-reveal]:not(.is-visible) { opacity: 0; transform: translateY(24px); }
+/* Anchor targets stay visible under the fixed header. */
+[id] { scroll-margin-top: var(--header-h, 0px); }
+
+/* FutureLink: inactive item for a page that is not built yet. */
+.future-link { position: relative; display: inline-flex; align-items: center; gap: var(--s-2); cursor: default; min-height: var(--tap); font-weight: 600; color: inherit; opacity: .78; text-decoration: underline dotted; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.future-link:hover, .future-link:focus-visible { opacity: 1; }
+.future-link__note[aria-hidden="true"] { position: absolute; left: 0; top: calc(100% - 2px); white-space: nowrap; padding: .4rem .6rem; font-size: .8125rem; font-weight: 500; line-height: 1.2; background: var(--color-primary); color: var(--color-on-deep); border-radius: var(--radius); opacity: 0; pointer-events: none; transform: translateY(-4px); transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); z-index: 20; text-decoration: none; }
+.on-deep .future-link__note[aria-hidden="true"] { background: var(--color-on-deep); color: var(--color-primary); }
+.future-link:hover .future-link__note, .future-link:focus-visible .future-link__note { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .js [data-reveal]:not(.is-visible) { opacity: 1; transform: none; }
+  .btn:active { transform: none; }
+  .btn:hover .btn__icon, .btn:focus-visible .btn__icon { transform: none; }
+}

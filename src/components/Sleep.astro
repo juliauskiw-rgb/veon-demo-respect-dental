@@ -1,0 +1,71 @@
+---
+// Treatment under sedation (concept §8.2 #4): the only dark block; portrait 5 cols, four prices large in lime on deep blue.
+import { Picture } from "astro:assets";
+import anesth from "../assets/img/dr-anesthesiologist.jpg";
+import CallButton from "./CallButton.astro";
+import { phones, sleepPrices, fmt } from "../data/site";
+---
+<section id="sleep" class="sleep on-deep">
+  <div class="container sleep__grid">
+    <figure class="sleep__portrait">
+      <Picture
+        src={anesth}
+        formats={["avif", "webp"]}
+        widths={[400, 640, 900]}
+        sizes="(min-width: 1024px) 38vw, 100vw"
+        alt="Олег Цюцяк, анестезіолог Respect Dental, у кабінеті з монітором і апаратом для анестезії"
+        loading="lazy"
+        quality={74}
+      />
+      <figcaption><span class="sleep__name">Олег Цюцяк</span><span class="sleep__role">анестезіолог</span></figcaption>
+    </figure>
+
+    <div class="sleep__body">
+      <h2>Лікування уві сні&nbsp;— для дітей і дорослих, з анестезіологом на місці</h2>
+      <p class="sleep__lead">Анестезіолог консультує перед лікуванням і супроводжує прийом. Ціни відомі заздалегідь:</p>
+      <dl class="sleep__prices" data-rec="R-008">
+        {sleepPrices.map((p) => (
+          <div class="sleep__price">
+            <dt>{p.name}</dt>
+            <dd class="num">{fmt(p.price)}<span class="sleep__cur">&nbsp;грн</span></dd>
+          </div>
+        ))}
+      </dl>
+      <div class="sleep__action" data-rec="R-002">
+        <CallButton href={phones.adults.tel}>Записатися на консультацію анестезіолога</CallButton>
+        <a class="sleep__phone num" href={phones.adults.tel}>{phones.adults.display}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sleep { background: var(--color-deep); color: var(--color-on-deep); padding-block: var(--section-y-tone); }
+  .sleep__grid { display: grid; gap: var(--s-7); }
+  .sleep__portrait :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: var(--radius); }
+  .sleep__portrait figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-3); margin-top: var(--s-4); }
+  .sleep__name { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-title); }
+  .sleep__role { color: var(--color-muted-on-deep); }
+
+  .sleep__body { display: grid; gap: var(--s-5); align-content: start; }
+  .sleep__lead { font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--color-muted-on-deep); max-width: 44ch; }
+  .sleep__prices { display: grid; gap: 0; margin: var(--s-2) 0 0; }
+  .sleep__price { display: grid; gap: var(--s-1); padding: var(--s-5) 0; border-top: 1px solid color-mix(in srgb, var(--color-muted-on-deep) 35%, transparent); }
+  .sleep__price dt { color: var(--color-muted-on-deep); font-size: var(--fs-body); }
+  .sleep__price dd { margin: 0; color: var(--color-accent); font-size: var(--fs-price); line-height: 1.05; letter-spacing: -0.02em; }
+  .sleep__cur { font-size: 0.5em; letter-spacing: 0; color: var(--color-on-deep); }
+
+  .sleep__action { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); margin-top: var(--s-4); }
+  .sleep__phone { font-size: 1.25rem; text-decoration: none; min-height: var(--tap); display: inline-flex; align-items: center; }
+  .sleep__phone:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  @media (min-width: 640px) {
+    .sleep__prices { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+  }
+  @media (min-width: 1024px) {
+    .sleep__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .sleep__portrait { grid-column: 1 / span 5; }
+    .sleep__portrait :global(img) { aspect-ratio: 2 / 3; }
+    .sleep__body { grid-column: 7 / -1; padding-top: var(--s-6); }
+  }
+</style>

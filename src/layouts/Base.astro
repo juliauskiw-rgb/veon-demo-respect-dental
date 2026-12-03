@@ -1,0 +1,47 @@
+---
+import "../styles/tokens.css";
+import "../styles/global.css";
+// Self-hosted fonts (R-203): two families, cyrillic + latin subsets, font-display: swap (from @fontsource).
+import "@fontsource/golos-text/cyrillic-400.css";
+import "@fontsource/golos-text/latin-400.css";
+import "@fontsource/golos-text/cyrillic-500.css";
+import "@fontsource/golos-text/latin-500.css";
+import "@fontsource/golos-text/cyrillic-600.css";
+import "@fontsource/golos-text/latin-600.css";
+import "@fontsource/commissioner/cyrillic-600.css";
+import "@fontsource/commissioner/latin-600.css";
+import golosMain from "@fontsource/golos-text/files/golos-text-cyrillic-400-normal.woff2?url";
+
+interface Props { lang: string; title: string; description: string; canonical?: string; rec?: string; }
+const { lang, title, description, canonical, rec } = Astro.props;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="uk_UA" />
+    <meta name="theme-color" content="#FBFCFE" />
+    <meta name="robots" content="noindex" />
+    <link rel="preload" href={golosMain} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <slot name="head" />
+    <style is:global>
+      html { overflow-x: clip; }
+      body { overflow-x: clip; }
+    </style>
+  </head>
+  <body id="top" data-rec={rec}>
+    <a class="skip-link" href="#main">{lang.startsWith("uk") ? "До змісту" : lang.startsWith("ru") ? "К содержанию" : "Skip to content"}</a>
+    <slot name="header" />
+    <main id="main"><slot /></main>
+    <slot name="footer" />
+    <script src="../scripts/reveal.ts"></script>
+  </body>
+</html>

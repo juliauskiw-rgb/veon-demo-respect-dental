@@ -1,0 +1,10 @@
+---
+// The main action of the page: a real tel: link. Variants: lime (default) and dark (on the lime Kids surface).
+import Icon from "./Icon.astro";
+interface Props { href: string; variant?: "lime" | "dark" | "ghost"; rec?: string; class?: string; label?: string; }
+const { href, variant = "lime", rec, class: cls, label } = Astro.props;
+---
+<a href={href} class:list={["btn", variant !== "lime" && `btn--${variant}`, cls]} data-rec={rec} aria-label={label}>
+  <Icon name="phone" class="btn__icon" />
+  <span><slot /></span>
+</a>
